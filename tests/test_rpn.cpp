@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "rpn.h"
 #include <stdexcept>
+#include <cmath> // Для использования std::sqrt
 
 TEST(RPNTest, BasicOperations) {
   EXPECT_DOUBLE_EQ(evaluate_rpn("2 3 +"), 5.0);
@@ -12,4 +13,9 @@ TEST(RPNTest, InvalidInput) {
   EXPECT_THROW(evaluate_rpn("2 +"), std::invalid_argument);
   EXPECT_THROW(evaluate_rpn("1 0 /"), std::invalid_argument);
   EXPECT_THROW(evaluate_rpn("a b +"), std::invalid_argument);
+}
+
+TEST(RPNTest, SqrtInvalidInput) {
+EXPECT_THROW(evaluate_rpn("sqrt"), std::invalid_argument); // Не хватает операндовное число
+EXPECT_THROW(evaluate_rpn("-1 sqrt"), std::invalid_argument); // Отрицательное
 }
