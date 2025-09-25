@@ -5,9 +5,9 @@ googletest
 GIT_REPOSITORY https://github.com/google/googletest.git
 GIT_TAG release-1.12.1
 )
-FetchContent_MakeAvailable(googletest)
+find_package (GTest REQUIRED)
 # Создаем исполняемый файл для тестов
-add_executable(rpn_tests test_rpn.cpp)
+add_executable(rpn_tests test_rpn.cpp ../src/rpn.cpp)
 # Линкуем его с библиотекой rpn.lib
 target_link_libraries(rpn_tests PRIVATE gtest_main rpn_lib)
 # Подключаем наши заголовочные файлы
